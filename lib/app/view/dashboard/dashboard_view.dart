@@ -3,7 +3,7 @@ import 'package:aifer_machinetask/core/style/app_text_styles.dart';
 import 'package:aifer_machinetask/shared/widgets/appbar.dart';
 import 'package:aifer_machinetask/shared/widgets/image_card_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 
 class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
@@ -13,12 +13,16 @@ class DashboardView extends StatefulWidget {
 }
 
 class _DashboardViewState extends State<DashboardView> {
-  final DashboardController controller = Get.put(DashboardController());
-
   @override
   void initState() {
     super.initState();
-    controller.fetchDashboardData();
+
+    Future.microtask(
+      () => Provider.of<DashboardProvider>(
+        context,
+        listen: false,
+      ).fetchDashboardData(),
+    );
   }
 
   @override
@@ -27,35 +31,37 @@ class _DashboardViewState extends State<DashboardView> {
       appBar: AppbarWidget(title: "Dash Board"),
       body: Padding(
         padding: const EdgeInsets.all(13),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (controller.dashboardList.isEmpty) {
-            return Center(child: Text("List is Empty"));
-          }
+        child: Consumer<DashboardProvider>(
+          builder: (context, controller, child) {
+            if (controller.isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (controller.dashboardList.isEmpty) {
+              return const Center(child: Text("List is Empty"));
+            }
 
-          return ListView.separated(
-            itemCount: controller.dashboardList.length,
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 15);
-            },
-            itemBuilder: (context, index) {
-              final data = controller.dashboardList[index];
+            return ListView.separated(
+              itemCount: controller.dashboardList.length,
+              separatorBuilder: (context, index) {
+                return const SizedBox(height: 15);
+              },
+              itemBuilder: (context, index) {
+                final data = controller.dashboardList[index];
 
-              return ImageCardWidget(
-  id: int.parse(data.id ?? "0"),
-  dimension: data.height ?? 0,
-  ratio: data.width ?? 0,
-  authorName: data.author ?? "",
-  imageUrl: data.downloadUrl ?? "",
-  onTap: () {
-   controller.downloadImage(data.downloadUrl ?? "");
-  },
-);
-            },
-          );
-        }),
+                return ImageCardWidget(
+                  id: int.parse(data.id ?? "0"),
+                  dimension: data.height ?? 0,
+                  ratio: data.width ?? 0,
+                  authorName: data.author ?? "",
+                  imageUrl: data.downloadUrl ?? "",
+                  onTap: () {
+                    controller.downloadImage(data.downloadUrl ?? "");
+                  },
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

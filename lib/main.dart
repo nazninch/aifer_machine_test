@@ -1,11 +1,16 @@
-import 'package:aifer_machinetask/app/view/dashboard/dashboard_view.dart';
+import 'package:aifer_machinetask/app/controller/dashboard/dashboard_controller.dart';
 import 'package:aifer_machinetask/app/view/splash/splashscreen_view.dart';
 import 'package:aifer_machinetask/core/style/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => DashboardProvider())],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,12 +18,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: whiteClr
-      ),
       title: 'Machine Task',
+      theme: ThemeData(scaffoldBackgroundColor: whiteClr),
       home: SplashScreen(),
     );
   }

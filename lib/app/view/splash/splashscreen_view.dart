@@ -1,13 +1,33 @@
-import 'package:aifer_machinetask/app/controller/splash/splash_controller.dart';
+import 'package:aifer_machinetask/app/view/dashboard/dashboard_view.dart';
 import 'package:aifer_machinetask/core/style/app_text_styles.dart';
 import 'package:aifer_machinetask/core/style/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
-  SplashScreen({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
-  final SplashController controller = Get.put(SplashController());
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    navigateToDashboard();
+  }
+
+  void navigateToDashboard() {
+    Future.delayed(const Duration(seconds: 3), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const DashboardView(),
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +46,10 @@ class SplashScreen extends StatelessWidget {
           },
           child: Text(
             "AIFER",
-            style: appTextStyle_700_14.copyWith(color:tealClr,fontSize: 40)
+            style: appTextStyle_700_14.copyWith(
+              color: tealClr,
+              fontSize: 40,
+            ),
           ),
         ),
       ),
